@@ -1,1 +1,413 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b0a57">
+<title>LOVE MATCH ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Roboto,"Segoe UI",Arial,sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;background:#2a0845}
+.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,#2a0845,#6a1b9a,#c2185b,#ff4d6d,#6a1b9a);background-size:400% 400%;animation:bg 16s ease infinite}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.author{text-align:center;padding:12px;font-weight:700;font-size:15px;background:rgba(30,0,40,.5);border-bottom:1px solid rgba(255,255,255,.2);text-shadow:0 0 12px #ff5fa2}
+main{max-width:640px;margin:0 auto;padding:0 16px 40px}
+header{text-align:center;padding:30px 0 22px}
+.logo{font-size:64px;display:inline-block;animation:beat 1.3s infinite;filter:drop-shadow(0 0 18px #ff2e63)}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+h1{font-family:Georgia,serif;font-size:clamp(38px,12vw,68px);line-height:1.05;letter-spacing:2px;background:linear-gradient(90deg,#fff,#ffc2d9,#ff7eb3,#e6b3ff,#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 14px rgba(255,110,170,.7))}
+@keyframes shine{to{background-position:300% 0}}
+header p{margin-top:10px;opacity:.9}
+h2{font-family:Georgia,serif;text-align:center;margin-bottom:16px;font-size:25px;text-shadow:0 0 14px #ff5fa2}
+.card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:26px;padding:20px 14px;margin-bottom:20px;box-shadow:0 10px 35px rgba(30,0,50,.35),inset 0 0 30px rgba(255,120,190,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+.couple{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:start;gap:4px}
+.mid{align-self:center;text-align:center;font-size:27px;animation:beat 1.3s infinite}
+.person{text-align:center;min-width:0}
+.person h3{font-size:14px;margin-bottom:8px}
+.frame{width:100%;aspect-ratio:3/4;border-radius:22px;padding:4px;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ff2e63,#ff9ac1,#a64dff);box-shadow:0 0 22px rgba(255,70,140,.7)}
+.inner{width:100%;height:100%;border-radius:18px;overflow:hidden;background:#4a1266;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:13px;position:relative}
+.inner span{font-size:42px}
+.inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.tools{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+button{font-family:inherit;cursor:pointer}
+.small{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;border-radius:30px;padding:9px 4px;font-size:13px}
+button:disabled{opacity:.4;cursor:default}
+input[type=text],textarea{width:100%;margin-top:10px;padding:13px 10px;border-radius:15px;border:2px solid rgba(255,255,255,.3);background:rgba(40,0,60,.45);color:#fff;font-size:16px;text-align:center;outline:none;font-family:inherit}
+input:focus,textarea:focus{border-color:#ff7eb3;box-shadow:0 0 15px #ff5fa2}
+::placeholder{color:#f3cfe8}
+textarea{resize:vertical;min-height:80px}
+.big{display:block;width:100%;border:0;border-radius:50px;padding:18px;font-size:20px;font-weight:800;color:#fff;background:linear-gradient(90deg,#ff1f5a,#ff5fa2,#9c27ff,#ff1f5a);background-size:300% 100%;animation:shine 4s linear infinite,glow 1.8s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 15px #ff4f8b}50%{box-shadow:0 0 38px #ff4f8b,0 0 60px #a64dff}}
+.big:active,.small:active,.act:active{transform:scale(.96)}
+#loading{position:fixed;inset:0;z-index:30;background:rgba(35,0,55,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;padding:20px}
+#loading .logo{font-size:100px;animation-duration:.8s}
+#loadText{font-size:19px;min-height:48px}
+.track{height:12px;border-radius:20px;background:rgba(255,255,255,.18);overflow:hidden}
+.fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#ff1f5a,#ff8fc0,#b45cff);box-shadow:0 0 12px #ff5fa2;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+#loading .track{width:min(300px,85%)}
+#loading .fill{transition:width .2s linear}
+#result{display:none}
+#result.show{display:block;animation:rise .8s}
+@keyframes rise{from{opacity:0;transform:translateY(50px) scale(.9)}to{opacity:1;transform:none}}
+.center{text-align:center}
+.avatars{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:12px}
+.ava{width:88px;height:88px;border-radius:50%;border:4px solid #ff8fc0;box-shadow:0 0 20px #ff4f8b;object-fit:cover;background:#4a1266;display:flex;align-items:center;justify-content:center;font-size:38px;overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:cover}
+#pair{font-size:22px;font-weight:700;overflow-wrap:anywhere}
+.ring{width:230px;height:230px;margin:18px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#ff2e63 0deg,rgba(255,255,255,.15) 0);animation:glow 2s infinite}
+.ring div{width:196px;height:196px;border-radius:50%;background:#3d0d5c;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#percent{font-size:62px;font-weight:900;text-shadow:0 0 20px #ff5fa2}
+#status{font-family:Georgia,serif;font-size:26px;margin-bottom:10px}
+.text{line-height:1.65;font-size:16px;overflow-wrap:anywhere}
+.metric{margin-bottom:17px}
+.row{display:flex;justify-content:space-between;font-weight:700;margin-bottom:7px}
+.hearts{font-size:13px;letter-spacing:4px;margin-top:5px}
+#letter{font-family:Georgia,serif;font-style:italic;white-space:pre-wrap}
+.actions{display:grid;gap:12px}
+.act{border:0;border-radius:40px;padding:15px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(90deg,#e91e63,#8e24aa);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.note{text-align:center;font-size:12px;opacity:.8;line-height:1.5;margin-top:16px}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(15,0,25,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+.modal.open{display:flex}
+.modal img{max-width:100%;max-height:70vh;border-radius:18px;border:3px solid #ff7eb3;box-shadow:0 0 30px #ff4f8b}
+.modal p{text-align:center;font-size:14px}
+.modal .act{width:min(320px,100%);text-align:center;text-decoration:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,150px);background:#fff;color:#7b1450;padding:13px 20px;border-radius:30px;font-weight:700;font-size:14px;z-index:60;transition:.4s;width:max-content;max-width:90%;text-align:center;visibility:hidden}
+#toast.show{transform:translate(-50%,0);visibility:visible}
+.burst{position:fixed;z-index:35;pointer-events:none;animation:burst 1.8s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.6);opacity:0}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<canvas id="sky"></canvas>
+<div class="author">Зроблено від Стьопи (пилик) ❤️</div>
+
+<main>
+<header>
+  <div class="logo">💖</div>
+  <h1>LOVE MATCH</h1>
+  <p>Дізнайтеся свою романтичну сумісність ✨</p>
+</header>
+
+<div id="form">
+  <section class="card reveal">
+    <h2>Ваша пара 💑</h2>
+    <div class="couple">
+      <div class="person">
+        <h3>Перша людина</h3>
+        <button type="button" class="frame" data-i="0" aria-label="Фото першої людини"><div class="inner" id="box0"></div></button>
+        <input type="file" id="file0" accept="image/*" hidden>
+        <input type="text" id="name0" maxlength="20" placeholder="Ім'я">
+        <div class="tools">
+          <button type="button" class="small" data-act="pick" data-i="0">📷 Завантажити</button>
+          <button type="button" class="small" data-act="view" data-i="0" disabled>👁 Переглянути</button>
+          <button type="button" class="small" data-act="del" data-i="0" disabled>🗑 Видалити</button>
+        </div>
+      </div>
+      <div class="mid">💞</div>
+      <div class="person">
+        <h3>Друга людина</h3>
+        <button type="button" class="frame" data-i="1" aria-label="Фото другої людини"><div class="inner" id="box1"></div></button>
+        <input type="file" id="file1" accept="image/*" hidden>
+        <input type="text" id="name1" maxlength="20" placeholder="Ім'я">
+        <div class="tools">
+          <button type="button" class="small" data-act="pick" data-i="1">📷 Завантажити</button>
+          <button type="button" class="small" data-act="view" data-i="1" disabled>👁 Переглянути</button>
+          <button type="button" class="small" data-act="del" data-i="1" disabled>🗑 Видалити</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card reveal">
+    <h2>Романтичне послання 💌</h2>
+    <textarea id="message" maxlength="200" placeholder="Напишіть кілька теплих слів (необов'язково)"></textarea>
+  </section>
+
+  <button type="button" class="big reveal" id="check">Перевірити кохання ❤️</button>
+</div>
+
+<div id="result">
+  <section class="card center">
+    <div class="avatars"><div class="ava" id="ava0"></div><div style="font-size:32px">❤️</div><div class="ava" id="ava1"></div></div>
+    <div id="pair"></div>
+    <div class="ring" id="ring"><div><span id="percent">0%</span><span>сумісність</span></div></div>
+    <div id="status"></div>
+    <p class="text" id="desc"></p>
+  </section>
+  <section class="card"><h2>Характеристики пари 💞</h2><div id="metrics"></div></section>
+  <section class="card center"><h2>Ваше послання 💌</h2><p class="text" id="letter"></p></section>
+  <div class="actions">
+    <button type="button" class="act" id="share">📤 Поділитися результатом</button>
+    <button type="button" class="act" id="save">🖼 Зберегти як зображення</button>
+    <button type="button" class="act" id="again">🔄 Спробувати ще раз</button>
+  </div>
+</div>
+
+<p class="note">🎲 Це розважальна гра. Відсотки не визначають справжніх почуттів людей.<br>Фото залишаються на вашому пристрої: сайт нікуди їх не надсилає.</p>
+</main>
+
+<div id="loading"><div class="logo">💘</div><div id="loadText"></div><div class="track"><div class="fill" id="loadFill"></div></div></div>
+
+<div class="modal" id="viewer">
+  <img id="viewImg" alt="Фото">
+  <button type="button" class="act" data-act="replace">🔁 Замінити фото</button>
+  <button type="button" class="act" data-act="remove">🗑 Видалити фото</button>
+  <button type="button" class="act" data-act="close">✖ Закрити</button>
+</div>
+
+<div class="modal" id="saver">
+  <img id="cardImg" alt="Картка результату">
+  <p>Якщо завантаження не почалося, утримуйте палець на картинці та виберіть «Зберегти зображення».</p>
+  <a class="act" id="download" download="love-match.png">⬇️ Завантажити PNG</a>
+  <button type="button" class="act" id="closeSaver">✖ Закрити</button>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var photos=[null,null], viewing=0, result=null, busy=false, toastTimer;
+
+function toast(t){var e=$('toast');e.textContent=t;e.className='show';clearTimeout(toastTimer);toastTimer=setTimeout(function(){e.className=''},3000)}
+
+/* ---------- Літаючі сердечка ---------- */
+var sky=$('sky'), ctx=sky.getContext('2d'), hearts=[], W, H;
+function resize(){W=sky.width=window.innerWidth;H=sky.height=window.innerHeight}
+function newHeart(start){return{x:Math.random()*W,y:start?Math.random()*H:H+30,s:8+Math.random()*20,v:.35+Math.random()*.9,p:Math.random()*6,a:.2+Math.random()*.5,c:['#ff4d6d','#ff8fc0','#c77dff','#ffffff','#ff1f5a'][Math.floor(Math.random()*5)]}}
+function heartPath(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.35);c.bezierCurveTo(x,y-s*.15,x-s*.6,y-s*.1,x-s*.55,y+s*.35);c.bezierCurveTo(x-s*.5,y+s*.65,x-s*.15,y+s*.8,x,y+s);c.bezierCurveTo(x+s*.15,y+s*.8,x+s*.5,y+s*.65,x+s*.55,y+s*.35);c.bezierCurveTo(x+s*.6,y-s*.1,x,y-s*.15,x,y+s*.35);c.closePath()}
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  hearts.forEach(function(h,i){
+    h.y-=h.v;h.p+=.015;h.x+=Math.sin(h.p)*.5;
+    ctx.globalAlpha=h.a;ctx.fillStyle=h.c;heartPath(ctx,h.x,h.y,h.s);ctx.fill();
+    if(h.y<-40)hearts[i]=newHeart(false);
+  });
+  ctx.globalAlpha=1;requestAnimationFrame(animate);
+}
+resize();window.addEventListener('resize',resize);
+for(var k=0;k<38;k++)hearts.push(newHeart(true));
+animate();
+
+function burst(n){
+  var list=['❤️','💖','💕','💘','💗','💜'];
+  for(var i=0;i<n;i++){
+    var s=document.createElement('span');s.className='burst';s.textContent=list[i%list.length];
+    s.style.left='48%';s.style.top='45%';s.style.fontSize=(16+Math.random()*24)+'px';
+    s.style.setProperty('--x',(Math.random()-.5)*window.innerWidth*1.1+'px');
+    s.style.setProperty('--y',(Math.random()-.5)*window.innerHeight+'px');
+    s.style.setProperty('--r',(Math.random()-.5)*360+'deg');
+    document.body.appendChild(s);
+    (function(el){setTimeout(function(){el.remove()},1900)})(s);
+  }
+}
+
+/* ---------- Поява елементів ---------- */
+Array.prototype.forEach.call(document.querySelectorAll('.reveal'),function(el,i){setTimeout(function(){el.classList.add('in')},150+i*200)});
+
+/* ---------- Фотографії ---------- */
+function renderPhoto(i){
+  var box=$('box'+i);box.innerHTML='';
+  if(photos[i]){var im=new Image();im.src=photos[i].src;im.alt='Фото';box.appendChild(im)}
+  else box.innerHTML='<span>'+(i?'💜':'❤️')+'</span>Додати фото';
+  var btn=function(a){return document.querySelector('[data-act="'+a+'"][data-i="'+i+'"]')};
+  btn('view').disabled=!photos[i];btn('del').disabled=!photos[i];
+  btn('pick').textContent=photos[i]?'🔁 Замінити':'📷 Завантажити';
+}
+function pick(i){$('file'+i).click()}
+function remove(i){photos[i]=null;$('file'+i).value='';renderPhoto(i);toast('Фото видалено')}
+function view(i){if(!photos[i])return;viewing=i;$('viewImg').src=photos[i].src;$('viewer').classList.add('open')}
+function loadFile(i,file){
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onerror=function(){toast('Не вдалося прочитати файл')};
+  reader.onload=function(){
+    var img=new Image();
+    img.onerror=function(){toast('Цей формат не підтримується. Виберіть JPG або PNG')};
+    img.onload=function(){
+      var m=Math.min(1,1200/Math.max(img.width,img.height));
+      var c=document.createElement('canvas');c.width=Math.round(img.width*m);c.height=Math.round(img.height*m);
+      var x=c.getContext('2d');x.fillStyle='#4a1266';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+      var small=new Image();
+      small.onload=function(){photos[i]=small;renderPhoto(i);toast('Фото додано ❤️')};
+      small.src=c.toDataURL('image/jpeg',.88);
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+[0,1].forEach(function(i){
+  renderPhoto(i);
+  $('file'+i).addEventListener('change',function(){loadFile(i,this.files[0]);this.value=''});
+  document.querySelector('.frame[data-i="'+i+'"]').onclick=function(){photos[i]?view(i):pick(i)};
+});
+Array.prototype.forEach.call(document.querySelectorAll('.tools button'),function(b){
+  b.onclick=function(){var i=+b.getAttribute('data-i'),a=b.getAttribute('data-act');if(a==='pick')pick(i);else if(a==='view')view(i);else remove(i)};
+});
+$('viewer').onclick=function(e){
+  var a=e.target.getAttribute('data-act');
+  if(a==='replace')pick(viewing);
+  if(a==='remove')remove(viewing);
+  if(a||e.target===this)this.classList.remove('open');
+};
+
+/* ---------- Розрахунок (ігровий) ---------- */
+function seeded(str){
+  var h=2166136261;
+  for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}
+  return function(){h+=0x6D2B79F5;var t=Math.imul(h^(h>>>15),1|h);t^=t+Math.imul(t^(t>>>7),61|t);return((t^(t>>>14))>>>0)/4294967296};
+}
+var metricNames=[['❤️','Любов'],['🌹','Романтика'],['🤝','Довіра'],['💞','Емоційний зв\'язок'],['💬','Спілкування'],['🫶','Взаєморозуміння'],['🎨','Спільні інтереси'],['🌟','Перспективи пари']];
+var levels=[
+ {min:90,title:'Зіркова пара 👑',texts:['{a} та {b} — наче дві половинки одного серця. Поруч ви світитеся яскравіше, а звичайний день стає святом.','Між {a} та {b} справжня романтична магія: теплі погляди, спільний сміх і мрії на двох.']},
+ {min:78,title:'Палке кохання 🔥',texts:['{a} та {b} мають чудову іскру. Увага та щирі розмови зроблять ваш вогонь ще теплішим.','Ви, {a} та {b}, гарно доповнюєте одне одного. Попереду багато милих моментів і пригод.']},
+ {min:65,title:'Ніжна симпатія 🌸',texts:['Історія {a} та {b} схожа на бутон, який поволі розквітає. Даруйте одне одному час і турботу.','У {a} та {b} є багато приємного для відкриття. Спробуйте нове побачення чи спільне хобі!']},
+ {min:0,title:'Цікава пригода ✨',texts:['{a} та {b} дуже різні, і в цьому є своя чарівність. Допитливість і повага допоможуть знайти спільну мову.','Для {a} та {b} гра пророкує несподівані відкриття. Почніть із довгої прогулянки та щирої розмови.']}
+];
+var letters=['Нехай у вашій історії завжди буде місце для обіймів, сміху та маленьких див. 💕','Кохання росте з дрібниць: доброго слова, теплого чаю та вміння слухати. 🌷','Бережіть одне одного, і нехай кожен спільний день дарує нову причину усміхнутися. ✨'];
+
+function calculate(){
+  var a=$('name0').value.trim()||'Перше серце', b=$('name1').value.trim()||'Друге серце';
+  var rnd=seeded([a.toLowerCase(),b.toLowerCase()].sort().join('|'));
+  var base=58+Math.floor(rnd()*41);
+  var metrics=metricNames.map(function(m){return{icon:m[0],name:m[1],value:Math.max(45,Math.min(100,base+Math.floor(rnd()*25)-12))}});
+  var total=Math.round(metrics.reduce(function(s,m){return s+m.value},0)/metrics.length);
+  var level=levels.filter(function(l){return total>=l.min})[0];
+  var best=metrics.slice().sort(function(x,y){return y.value-x.value})[0];
+  var desc=level.texts[Math.floor(rnd()*level.texts.length)].replace('{a}',function(){return a}).replace('{b}',function(){return b})+' Ваша найсильніша сторона у грі: «'+best.name+'» '+best.icon;
+  var own=$('message').value.trim();
+  return{a:a,b:b,total:total,title:level.title,desc:desc,metrics:metrics,letter:own||letters[Math.floor(rnd()*letters.length)]};
+}
+
+function showResult(){
+  var r=result;
+  $('form').style.display='none';$('result').className='show';
+  [0,1].forEach(function(i){var e=$('ava'+i);e.innerHTML='';if(photos[i]){var im=new Image();im.src=photos[i].src;im.alt='Фото';e.appendChild(im)}else e.textContent=i?'💜':'❤️'});
+  $('pair').textContent=r.a+' ❤ '+r.b;$('status').textContent=r.title;$('desc').textContent=r.desc;$('letter').textContent=r.letter;
+  var list=$('metrics');list.innerHTML='';
+  r.metrics.forEach(function(m){
+    var n=Math.round(m.value/20), d=document.createElement('div');d.className='metric';
+    d.innerHTML='<div class="row"><span>'+m.icon+' '+m.name+'</span><span>'+m.value+'%</span></div><div class="track"><div class="fill"></div></div><div class="hearts">'+'❤️'.repeat(n)+'🤍'.repeat(5-n)+'</div>';
+    list.appendChild(d);
+    setTimeout(function(){d.querySelector('.fill').style.width=m.value+'%'},300);
+  });
+  window.scrollTo(0,0);burst(45);
+  var start=Date.now();
+  var timer=setInterval(function(){
+    var p=Math.min(1,(Date.now()-start)/1800), v=Math.round(r.total*(1-Math.pow(1-p,3)));
+    $('percent').textContent=v+'%';
+    $('ring').style.background='conic-gradient(#ff2e63 0deg,#ff9ac1 '+v*3.6+'deg,rgba(255,255,255,.15) '+v*3.6+'deg)';
+    if(p===1){clearInterval(timer);busy=false}
+  },30);
+}
+
+$('check').onclick=function(){
+  if(busy)return;busy=true;
+  if(document.activeElement)document.activeElement.blur();
+  result=calculate();
+  var steps=['Слухаємо стукіт сердець... 💓','Питаємо поради в Купідона... 💘','Рахуємо іскри романтики... ✨','Готуємо ваш результат... 💌'], n=0;
+  $('loading').style.display='flex';$('loadText').textContent=steps[0];$('loadFill').style.width='0';
+  var t=setInterval(function(){
+    n++;$('loadFill').style.width=n*5+'%';$('loadText').textContent=steps[Math.min(3,Math.floor(n/5))];
+    if(n%4===0)burst(8);
+    if(n>=20){clearInterval(t);$('loading').style.display='none';showResult()}
+  },170);
+};
+
+$('again').onclick=function(){
+  $('result').className='';$('form').style.display='block';busy=false;result=null;
+  $('name0').value='';$('name1').value='';$('message').value='';
+  photos=[null,null];renderPhoto(0);renderPhoto(1);window.scrollTo(0,0);
+};
+
+/* ---------- Картинка результату ---------- */
+function rounded(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function wrap(c,text,y,maxW,lh,maxLines){
+  var lines=[],line='';
+  text.replace(/\s+/g,' ').split(' ').forEach(function(word){
+    var test=line?line+' '+word:word;
+    if(c.measureText(test).width<=maxW){line=test;return}
+    if(line)lines.push(line);
+    line='';
+    Array.from(word).forEach(function(ch){if(c.measureText(line+ch).width>maxW){lines.push(line);line=''}line+=ch});
+  });
+  if(line)lines.push(line);
+  if(lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]=lines[maxLines-1].slice(0,-2)+'…'}
+  lines.forEach(function(l,i){c.fillText(l,540,y+i*lh)});
+}
+function makeCard(){
+  var r=result, cv=document.createElement('canvas');cv.width=1080;cv.height=1920;
+  var c=cv.getContext('2d'), g=c.createLinearGradient(0,0,1080,1920);
+  g.addColorStop(0,'#2a0845');g.addColorStop(.5,'#8e1b78');g.addColorStop(1,'#e91e63');
+  c.fillStyle=g;c.fillRect(0,0,1080,1920);
+  var rnd=seeded(r.a+r.b);
+  c.fillStyle='#ff9ac1';
+  for(var i=0;i<60;i++){c.globalAlpha=.1+rnd()*.25;heartPath(c,rnd()*1080,rnd()*1920,18+rnd()*45);c.fill()}
+  c.globalAlpha=1;c.textAlign='center';c.fillStyle='#fff';
+  c.font='bold 34px Arial';c.fillText('Зроблено від Стьопи (пилик) ❤️',540,65);
+  c.shadowColor='#ff5fa2';c.shadowBlur=30;c.font='bold 100px Georgia';c.fillText('LOVE MATCH',540,185);c.shadowBlur=0;
+  [0,1].forEach(function(i){
+    var x=i?600:100,y=240,w=380,h=440,p=photos[i];
+    c.fillStyle='#ff9ac1';c.shadowColor='#ff2e63';c.shadowBlur=35;rounded(c,x-8,y-8,w+16,h+16,45);c.fill();c.shadowBlur=0;
+    c.save();rounded(c,x,y,w,h,40);c.clip();c.fillStyle='#4a1266';c.fillRect(x,y,w,h);
+    if(p){var s=Math.max(w/p.width,h/p.height);c.drawImage(p,x+(w-p.width*s)/2,y+(h-p.height*s)/2,p.width*s,p.height*s)}
+    else{c.fillStyle='#ff8fc0';heartPath(c,x+w/2,y+130,180);c.fill()}
+    c.restore();
+  });
+  c.fillStyle='#ff1f5a';heartPath(c,540,400,100);c.fill();
+  c.fillStyle='#fff';c.font='bold 50px Arial';wrap(c,r.a+' ❤ '+r.b,755,980,58,2);
+  c.shadowColor='#ff2e63';c.shadowBlur=45;c.font='bold 180px Arial';c.fillText(r.total+'%',540,985);c.shadowBlur=0;
+  c.font='bold 50px Georgia';c.fillText(r.title,540,1065);
+  r.metrics.forEach(function(m,i){
+    var y=1140+i*58;
+    c.font='30px Arial';c.fillStyle='#fff';c.textAlign='left';c.fillText(m.icon+' '+m.name,80,y+10);
+    c.textAlign='right';c.fillText(m.value+'%',1000,y+10);
+    c.fillStyle='rgba(255,255,255,.2)';rounded(c,480,y-11,400,22,11);c.fill();
+    c.fillStyle='#ff9ac1';rounded(c,480,y-11,400*m.value/100,22,11);c.fill();
+  });
+  c.textAlign='center';c.fillStyle='#fff';
+  c.font='italic 34px Georgia';wrap(c,r.letter,1645,920,46,5);
+  c.font='26px Arial';c.fillText('Розважальна гра: не визначає справжніх почуттів',540,1890);
+  return cv;
+}
+$('save').onclick=function(){
+  if(!result)return;
+  try{
+    var url=makeCard().toDataURL('image/png');
+    $('cardImg').src=url;$('download').href=url;$('saver').classList.add('open');
+  }catch(e){toast('Не вдалося створити зображення. Зробіть знімок екрана')}
+};
+$('closeSaver').onclick=function(){$('saver').classList.remove('open')};
+
+/* ---------- Поділитися ---------- */
+function copyText(t){
+  var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  a.remove();
+  if(ok)toast('Результат скопійовано! Вставте його в чат 💌');
+  else window.prompt('Скопіюйте результат:',t);
+}
+$('share').onclick=function(){
+  if(!result)return;
+  var text='💖 LOVE MATCH\n'+result.a+' ❤️ '+result.b+'\nСумісність: '+result.total+'% — '+result.title+'\n\n'+result.letter+'\n\n(Розважальна гра)\nЗроблено від Стьопи (пилик) ❤️';
+  if(!navigator.share){copyText(text);return}
+  var data={title:'LOVE MATCH ❤️',text:text};
+  try{
+    var bin=atob(makeCard().toDataURL('image/png').split(',')[1]), arr=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    var file=new File([arr],'love-match.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]}))data.files=[file];
+  }catch(e){}
+  navigator.share(data).catch(function(e){if(e.name!=='AbortError')copyText(text)});
+};
+})();
+</script>
+</body>
+</html>
 
